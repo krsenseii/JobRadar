@@ -72,14 +72,39 @@ def es_tecnologica(oferta):
     return False
 
 
+
 def es_junior(oferta):
 
-    texto = normalizar(
-        oferta["titulo"] + " " + oferta["descripcion"]
-    )
+    titulo = normalizar(oferta["titulo"])
 
-    for palabra in PALABRAS_JUNIOR:
-        if palabra in texto:
+    palabras_excluidas = [
+        "senior",
+        "lead",
+        "director",
+        "manager",
+        "responsable",
+        "jefe"
+    ]
+
+    palabras_junior = [
+        "junior",
+        "jr",
+        "trainee",
+        "practicas",
+        "beca",
+        "becario",
+        "becaria",
+        "graduate",
+        "entry level"
+    ]
+
+    # descartamos puestos senior o con experiencia
+    for palabra in palabras_excluidas:
+        if palabra in titulo:
+            return False
+
+    for palabra in palabras_junior:
+        if palabra in titulo:
             return True
 
     return False

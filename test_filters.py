@@ -23,6 +23,7 @@ for oferta in ofertas_filtradas:
     print("================================")
 
     print("Título:", oferta["titulo"])
+    print("Ubicación:", oferta["descripcion"][:120])
     print("Fecha:", oferta["fecha"])
     print("Descripción:", oferta["descripcion"][:200])
     print("Enlace:", oferta["enlace"])
